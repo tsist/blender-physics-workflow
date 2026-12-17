@@ -45,7 +45,7 @@ def default_blender_binary(require_exists: bool = True) -> Path:
         p = Path(env_bin)
         if not require_exists or p.is_file():
             return p
-    relative = Path("runtime") / "blender" / "releases" / "5.2.1" / "blender-5.2.1-windows-x64" / "blender.exe"
+    relative = Path("runtime") / "blender" / "releases" / "5.3.0" / "blender-5.3.0-windows-x64" / "blender.exe"
     candidates = [project_root() / relative]
     # Keep the audit overlay self-locating without changing production layout.
     for ancestor in list(project_root().parents)[:5]:
@@ -61,7 +61,7 @@ def default_blender_binary(require_exists: bool = True) -> Path:
     if not require_exists:
         return Path(env_bin) if env_bin else Path("blender")
     raise RuntimeError(
-        "Default Blender 5.2.1 binary not found; checked: "
+        "Default Blender 5.3.0 binary not found; checked: "
         + ", ".join(str(p) for p in candidates)
         + " (set BLENDER_PATH or BLENDERCTL_BLENDER)"
     )

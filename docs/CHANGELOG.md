@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.3
+
+- Package Physika 0.2.1 for Windows x64 with the extension and its PowerShell 7 launcher. Add whole-world `native_physika` and `native_bullet_cache` choices while keeping the Geometry Nodes CLI in the source distribution.
+- Add `native_destruction` recipes, precut strength zones, consecutive impact fracture, cut materials, PC2 debris, OpenVDB dust and panel revision from a saved source. See the [request format](../skills/blender-physics-workflow/references/destruction.md) and [validation limits](VALIDATION.md).
+- 物理模拟工作台随包提供 Windows 原生命令行和 Physika。支持承重预切、连续撞击、断面材质、碎屑与扬尘，可从保存的源副本预览和返修。旧几何节点流程仍用源码 CLI。
+
 ## 0.9.0-dev.2
 
 Add a Blender 5.3 Native Fluid panel to adopt authored Mantaflow liquid and gas domains, bake isolated cache generations, and inspect their state. Export an editable liquid frame, or reshape baked gas with an editable Geometry Nodes guide and deliver a density OpenVDB sequence. Keep the existing Geometry Nodes graph layout and standalone CLI contract. The companion skill covers bottle splash, cup fill and guided smoke. [Native fluid guide](../skills/blender-physics-workflow/references/native-fluid.md)

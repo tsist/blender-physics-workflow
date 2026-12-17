@@ -14,6 +14,7 @@ import struct
 import bpy
 
 from .bake import _sha256_file
+from . import bullet_bake
 
 
 STATE = "pnw_native_point_cache"
@@ -214,7 +215,9 @@ def _focus(obj, *, selected=None):
 
 
 def _fracture(raw):
-    _mapping(raw, {"object", "source_limit", "recursion", "mass", "seed"}, "Cell Fracture")
+    _mapping(raw, {"object", "source_limit", "recursion", "mass", "seed",
+                   "mass_mode", "total_mass", "density"}, "Cell Fracture")
+    bullet_bake.validate_mass(raw)
     obj = scene_object(raw.get("object"))
     _require_mesh_visibility(obj)
     extension, registered = load_cell_fracture()
@@ -235,15 +238,19 @@ def _fracture(raw):
     _check(len(shards) >= 2, "Cell Fracture produced fewer than two mesh shards")
     obj.hide_render = True
     obj.hide_set(True)
-    return [{"object": shard.name, "mass": raw.get("mass", 1.0), "collision_shape": "CONVEX_HULL"} for shard in shards]
+    return bullet_bake.fracture_records(shards, raw)
 
 
-def _rigid_body(obj, request, start, end):
+def _rigid_body(obj, request, start, end, *, evidence):
     setup = request["native_setup"]
+    bullet_bake.validate_write(setup, request["operation"])
     bodies = _records(setup, "bodies", ({"object": obj.name},) if "fracture" not in setup else ())
     constraints = _records(setup, "constraints")
     if "fracture" in setup:
-        bodies = [*bodies, *_fracture(setup["fracture"])]
+        records = _fracture(setup["fracture"])
+        bodies = [*bodies, *records]
+        if "mass_mode" in setup["fracture"]:
+            evidence["fracture_masses"] = {rec["object"]: rec["mass"] for rec in records}
     _check(bool(bodies), "Bullet requires at least one named body")
     body_fields = {"type", "collision_shape", "mesh_source", "mass", "friction", "restitution",
                    "use_margin", "collision_margin", "kinematic", "linear_damping", "angular_damping"}
@@ -280,7 +287,7 @@ def _rigid_body(obj, request, start, end):
     cache.frame_start, cache.frame_end = start, end
     if request["operation"] == "bake":
         _check(bool(active), "Bullet bake requires a dynamic body")
-        _bake_bullet(active, start, end)
+        _bake_bullet(active, start, end, bulk=setup.get("keyframe_write") == "BULK")
         if setup.get("alembic"):
             output = Path(request["bake_directory"]) / "bullet.abc"
             output.parent.mkdir(exist_ok=True)
@@ -290,7 +297,7 @@ def _rigid_body(obj, request, start, end):
     return names
 
 
-def _bake_bullet(bodies, start, end):
+def _bake_bullet(bodies, start, end, *, bulk=False):
     """Read the Bullet cache in order and key transforms in background Blender."""
     scene = bpy.context.scene
     for body in bodies:
@@ -305,6 +312,8 @@ def _bake_bullet(bodies, start, end):
     _check(bpy.ops.rigidbody.objects_remove() == {"FINISHED"}, "Could not detach the baked Bullet bodies")
     for body in bodies:
         body.rotation_mode = "QUATERNION"
+    if bulk:
+        return bullet_bake.write_bulk(bodies, sampled, start)
     for frame, matrices in enumerate(sampled, start):
         for body, matrix in zip(bodies, matrices):
             location, rotation, scale = matrix.decompose()
@@ -358,6 +367,12 @@ def verify(obj, request):
 
 def apply_bridge(obj, request, collider_obj=None):
     mode = request["bridge_mode"]
+    if mode == "PHYSIKA_FRACTURE":
+        from . import destruction
+        return destruction.execute(obj, request)
+    if mode in {"PHYSIKA", "BULLET_CACHE"}:
+        from . import world_cache
+        return world_cache.execute(obj, request)
     if mode == "GN_NATIVE":
         return {"bridge": {"bridge_mode": mode, "applied": False}}
     if request["operation"] == "inspect":
@@ -369,9 +384,10 @@ def apply_bridge(obj, request, collider_obj=None):
     solver = {"CLOTH": _cloth, "RIGID_BODY": _rigid_body}[mode]
     scene.frame_start, scene.frame_end = start, end
     scene.frame_set(start)
-    names = solver(obj, request, start, end)
+    evidence = {}
+    names = solver(obj, request, start, end, **({"evidence": evidence} if mode == "RIGID_BODY" else {}))
     stack_objects = names + (request["native_setup"].get("colliders", []) if mode == "CLOTH" else [])
-    state = {"objects": names, "frame_range": [start, end], "bridge_mode": mode, "operation": request["operation"],
+    state = {**evidence, "objects": names, "frame_range": [start, end], "bridge_mode": mode, "operation": request["operation"],
              "modifier_stacks": {name: [mod.type for mod in scene.objects[name].modifiers] for name in stack_objects}}
     if request["operation"] == "bake":
         root = Path(request["bake_directory"])

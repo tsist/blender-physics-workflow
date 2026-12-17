@@ -42,35 +42,10 @@
 - **切换域或重建**：跨预设切换求解域时，先检查图里有没有手改节点，再在工作副本上跑 `build` + `force_rebuild: true`，新建替代图并保留旧 Wrapper。切到 `rigid_box_tipping` 时，界面会自动忽略其它预设留下的碰撞体、实例集合、散点或 Y 重力，原值留着切回时用；CLI 请求只填当前预设支持的参数。
 - **碰撞体动画**：单体和集合里的普通网格碰撞体支持 `location`、`rotation_euler`、`rotation_quaternion`、`scale` 关键帧动画。签名覆盖真实绑定的 Action slot/channelbag、曲线控制点、手柄、插值与静态父级，保持帧与选区干净。NLA、驱动器、约束、形态键或目标自身动画先烘焙成普通关键帧网格再接入。
 
-## 4. 固定点操作（`physics pin-selection`）
+## 4. 固定点与面板交接
 
-布料和绳索只在有显式 `POINT/FLOAT` 属性 `pnw_pinned` 时固定顶点，固定点以原生质量 `0` 参与约束，其余点保留已有质量（缺省为 `1`）。无固定点时布料按自由落体计算。
+在独立网格副本中进入编辑模式，选择顶点，使用 **P·物理** 的**固定顶点**或**解除固定**。检查 `POINT/FLOAT` 属性 `pnw_pinned`。固定点以质量 0 参与约束，其余点保留已有质量，缺省为 1。没有固定点时布料可自由下落。
 
-查看命令行参数：
+面板可创建工作副本、载入配方默认值、构建或更新节点图。烘焙前核对手调参数，另存后交给 CLI。作者若手动断开 Core 输入，检查实际节点图和缓存身份，以求值结果为准。原生布料则指定固定顶点组，并在面板使用**烘焙原生布料**。
 
-```powershell
-& './blenderctl.ps1' physics pin-selection --help
-```
-
-JSON 参数字段包含：`file`、`expected_sha256`、`scene`、`view_layer`、`object`、`operation`。
-
-- 只读查询现有固定点：`operation` 填 `inspect`，省略 `vertices` 和 `--output`。
-- 写入或解除固定点：`operation` 填 `pin` 或 `unpin`，在 `vertices` 里给出去重后的零基顶点索引列表，并指定全新的 `--output` `.blend` 路径。物体模式会自动隔离共享网格数据，编辑模式直接写入单用户活动网格。
-
-## 5. 面板工作副本交接（`physics panel-copy`）
-
-需要在 Blender 界面里手调参数、点 **Bake to Disk** 或把草稿交回 CLI 时，用 `physics panel-copy` 生成带面板身份的候选 `.blend`：
-
-```powershell
-& './blenderctl.ps1' physics panel-copy --help
-```
-
-常用 `operation`：
-
-- `inspect`：只读查看当前保存的面板草稿。
-- `build`：遵循原生 `protect_source` 规则，复用已标记的工作对象。
-- `copy`：新建一份原生工作副本。
-- `reset-preset`：重置预设草稿参数（可选传 `preset_id`），等下次构建再生效。
-- `set-bridge-mode`：只保存求解器下拉项（可用 `GN_NATIVE`）。
-
-`build` 和 `copy` 可带入 `preset_id`、`modifier_name`、`protect_source`、`bridge_mode`、`collider_object`、`collider_collection`、`instance_collection` 与 `parameters`，写入操作指定新 `--output` `.blend`。界面点 **Bake to Disk** 会先应用当前面板参数再烘焙；如果作者在节点图里手动断开了 Core 输入，复查时直接看节点图和缓存身份，以实际求值输入为准。
+独立几何节点 CLI 的命令和续跑方法见[缓存与导出](cache-export-and-recovery.md)。随包的 Windows 刚体启动器只处理[破坏和整场缓存](destruction.md)。

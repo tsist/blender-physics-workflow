@@ -1,6 +1,14 @@
-# Standalone Geometry Nodes CLI contract
+# Physics workflow contracts
 
-The bundled CLI executes the Geometry Nodes workflow. For Blender 5.3 Mantaflow liquid and gas, use the [Native Fluid panel](../skills/blender-physics-workflow/references/native-fluid.md).
+## Windows native rigid CLI · Windows 原生刚体命令行
+
+The extension ZIP includes `blenderctl.ps1` at its root. Its `physics run` command accepts `native_destruction` (`build`, `bake`, `inspect`) and `native_physika` or `native_bullet_cache` (`bake`, `inspect`). Use absolute paths for `--blender`, `--jobs-dir`, `--request` and project files. Provide a fresh `output_blend` for writes and omit it when inspecting. Do not send Geometry Nodes fields such as `verify_cold_reopen` or `bake: true` to this launcher. Written candidates are independently reopened before publication.
+
+原生入口仅支持上列三项预设。工作台自动调用同包入口。调用参数、配方、缓存与资源要求见[双语指南](../skills/blender-physics-workflow/references/destruction.md)。几何节点源码命令及批次恢复另见下文。
+
+## Standalone Geometry Nodes CLI
+
+Run `python -B tools/physics_workflow_cli_v1/cli.py describe` from the source root. Native fluid operations use the [Blender panel](../skills/blender-physics-workflow/references/native-fluid.md). The following rules describe Geometry Nodes workflows only.
 
 `BLENDER_PHYSICS_WORKFLOW_CONTRACT_V1`, request schema_version 1.0. Query `cli.py describe` for parameter defaults, limits and capabilities.
 

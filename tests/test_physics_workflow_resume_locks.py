@@ -25,10 +25,10 @@ TOOLS_DIR = WORKSPACE / "tools"
 BLENDER = Path(
     os.environ.get(
         "BLENDER_PATH",
-        str(WORKSPACE / "runtime/blender/releases/5.2.1/blender-5.2.1-windows-x64/blender.exe"),
+        str(WORKSPACE / "runtime/blender/releases/5.3.0/blender-5.3.0-windows-x64/blender.exe"),
     )
 )
-PYTHON = BLENDER.parent / "5.2" / "python" / "bin" / "python.exe"
+PYTHON = BLENDER.parent / "5.3" / "python" / "bin" / "python.exe"
 CLI = TOOLS_DIR / "physics_workflow_cli_v1" / "cli.py"
 
 if str(TOOLS_DIR) not in sys.path:

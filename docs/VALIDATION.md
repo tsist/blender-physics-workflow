@@ -1,5 +1,27 @@
 # Validation
 
+## Rigid worlds and destruction — 1.0.0-rc.3
+
+Windows x64 Blender 5.3.0 (`02f0899d78e3`), Physika 0.2.1. These results describe specific authored scenes. Scene files are separate from the release. No structural safety or general performance claims follow from these tests.
+
+| Check | Observed result |
+|---|---|
+| Precut concrete beam, 96 frames at 24 fps | Support withdrawal began at frame 25. The solver recorded the first break at frame 29. The first measured opening above 5 mm occurred at frame 44. Of 109 bonds joining 36 pieces, 100 broke. From right to left, four regions passed 20 cm mean drop at frames 35, 36, 39 and 66. |
+| Two impacts on one concrete solid | Frames 23 and 52 produced 9 and 11 children. The second event replaced the surviving parent, leaving 19 visible pieces. Two 48 cm diameter disks were sampled with 441 rays each. At the second site the area deeper than 2 cm grew from zero to about 0.144 m². Neither site perforated the solid. At least 97% of the mass remained in the support region. |
+| Debris and dust | The beam produced 1,472 chips and 71 frames with nonzero density. The impact case produced 72 chips and 61 nonempty density frames using event-driven dust. Engine dust alone had one nonempty frame in that configuration. Event-driven dust has no fluid feedback and can look grainy up close. |
+| Revision and transfer | A 48-frame preview and 96-frame revision exercised the panel operators in background Blender. The revision preserved authored light keys and a wall color edit. Fresh offline processes without the extension checked 96 sequential and 96 out-of-order frames per relocated project, PC2 and VDB resources, and representative Cycles CPU renders. Interactive mouse use was outside this check. |
+| Material scope | Concrete, stone, wood and glass were tested on precut beams for mass, reopening and rendered appearance. Continuous review of both modes used concrete. Material presets retain the authored exterior. These shots do not compare material strength. |
+
+**Known limits.** Base-mesh vertices passed about 2.46 mm below the mesh floor on the beam and 0.77 mm below the box floor on the impact shot. This excludes render displacement. Some beam pieces were still moving at the end. An earlier impact configuration jumped. The reviewed setup used physical retaining lips, 24 substeps per frame, seed 13, `min_size=0.055` m and `strength=12`. Recheck contact and body motion after changing supports, shapes, time steps or seeds.
+
+**Scale.** The new-shot choices reflect an authored 2,000-body irregular convex pile and 10,000 dominoes on a static mesh floor using Physika, and a 96-case animated shelf using Bullet. A separate **100,000-body test covered three engine ticks only**. It does not measure Blender object creation, embedding a cache, playback or sustained contacts at that scale.
+
+### 中文摘要
+
+混凝土梁从第 25 帧抽撑，第 29 帧记录首裂，第 44 帧首次测得超过 5 毫米的连接张口。双撞镜头在第 23、52 帧分别新生 9、11 块，第二次替换主块，最终可见 19 块。第二处深度超过 2 厘米的缺损约 0.144 平方米，两处都没有打穿。预切梁和撞击块的基础网格最低点分别低于地面约 2.46 和 0.77 毫米。梁体末段仍有碎块滚动。
+
+双撞案例采用 24 子步、真实挡边和事件扬尘，局部扬尘没有流体反馈。四种材料均检查了预切、质量、独立重开和渲染，两种模式的连续观察使用混凝土。面板返修通过后台操作器验证。三套回放工程携带缓存迁移后，用未加载插件的全新进程核对顺序与乱序取帧。10 万件只做了引擎级三帧压力测试，不能据此推算 Blender 整场能力。
+
 ## Native fluid — 0.9.0-dev.2
 
 Windows Blender 5.3.0 (02f0899d78e3) qualification covered a two-wing bottle splash with an editable frame, a fixed glass with an inflow shutoff and settling observation, and an editable gas guide with a 48-frame density VDB sequence. The checks covered retaining authored liquid mesh edits across a new cache generation and reading density frames out of order in a fresh Blender process. The included skill describes the domain setup and acceptance steps for these workflows; test scenes and caches are maintained separately. [Native fluid guide](../skills/blender-physics-workflow/references/native-fluid.md)

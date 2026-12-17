@@ -31,7 +31,9 @@ OPERATIONS = (
 DOMAINS = ("rigid_scatter", "cloth_rope", "fluid_emission")
 
 NATIVE_FLUID_PRESETS = {"native_liquid": "LIQUID", "native_gas": "GAS"}
-NATIVE_POINT_CACHE_PRESETS = {"native_cloth": "CLOTH", "native_rigid_body": "RIGID_BODY"}
+WORLD_CACHE_PRESETS = {"native_physika": "PHYSIKA", "native_bullet_cache": "BULLET_CACHE"}
+PHYSIKA_LOCK_SHA256 = "171e2564aab48ec7f649a822b289c985d131356e86420d06b9d4e4f15926b968"
+NATIVE_POINT_CACHE_PRESETS = {"native_cloth": "CLOTH", "native_rigid_body": "RIGID_BODY", "native_destruction": "PHYSIKA_FRACTURE", **WORLD_CACHE_PRESETS}
 NATIVE_FLUID_ACTIONS = (
     "build", "adopt", "update", "parameters", "bake", "inspect",
     "invalidate_cache", "export", "guide_density", "export_density",
@@ -421,10 +423,34 @@ def _normalize_native_point_cache(raw, preset_id, operation):
     if raw.get("domain", domain) != domain:
         raise PhysicsContractError("VALIDATION_ERROR", f"{preset_id} requires the {domain} domain")
     setup = raw.get("native_setup", {})
-    allowed = {"layers", "colliders"} if mode == "CLOTH" else {"bodies", "constraints", "fracture", "alembic"}
+    allowed = {"layers", "colliders"} if mode == "CLOTH" else {"bodies", "constraints", "fracture", "alembic", "keyframe_write"}
+    if mode == "PHYSIKA_FRACTURE":
+        allowed = {"recipe"}
+        from .fracture_recipe import normalize
+        try:
+            if isinstance(setup, dict):
+                normalize(setup.get("recipe", {}))
+        except ValueError as exc:
+            raise PhysicsContractError("VALIDATION_ERROR", str(exc)) from exc
+    if preset_id in WORLD_CACHE_PRESETS:
+        allowed = {"world"}
+        if operation == "build" or (setup != {"world": "SCENE"} and not (operation == "inspect" and setup == {})):
+            raise PhysicsContractError("VALIDATION_ERROR",
+                'Use bake with native_setup.world="SCENE" for an authored rigid body world, or inspect a baked copy')
     if not isinstance(setup, dict) or setup.keys() - allowed:
         raise PhysicsContractError("VALIDATION_ERROR", f"Invalid native_setup keys for {mode}")
+    if mode == "RIGID_BODY":
+        from . import bullet_bake
+        try:
+            if isinstance(setup.get("fracture"), dict):
+                bullet_bake.validate_mass(setup["fracture"])
+            if operation != "inspect":
+                bullet_bake.validate_write(setup, operation)
+        except ValueError as exc:
+            raise PhysicsContractError("VALIDATION_ERROR", str(exc)) from exc
     params = _native_frame_range(raw)
+    if (mode == "PHYSIKA_FRACTURE" or preset_id in WORLD_CACHE_PRESETS) and params["frame_start"] == params["frame_end"]:
+        raise PhysicsContractError("VALIDATION_ERROR", "Whole-world caches require at least two frames")
     modifier_name = "PNW Native Cloth" if mode == "CLOTH" else "PNW Native Rigid Body"
     return {"schema_version": SCHEMA_VERSION, "contract_id": CONTRACT_ID, "operation": operation,
             "domain": domain, "preset_id": preset_id, "bridge_mode": mode,
@@ -701,6 +727,7 @@ def normalize_request(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def describe_contract() -> dict[str, Any]:
+    from . import fracture_recipe
     return {
         "contract_id": CONTRACT_ID,
         "schema_version": SCHEMA_VERSION,
@@ -712,8 +739,28 @@ def describe_contract() -> dict[str, Any]:
         "native_point_cache": {
             "presets": NATIVE_POINT_CACHE_PRESETS.copy(),
             "operations": ["build", "bake", "inspect"],
-            "setup": {"CLOTH": ["layers", "colliders"],
-                      "RIGID_BODY": ["bodies", "constraints", "fracture", "alembic"]},
+            "setup": {"CLOTH": ["layers", "colliders"], "PHYSIKA_FRACTURE": ["recipe"],
+                      "RIGID_BODY": ["bodies", "constraints", "fracture", "alembic", "keyframe_write"]},
+            "bullet_options": {"keyframe_write": ["BULK"], "fracture_mass": {
+                "TOTAL_MASS": "total_mass (kg)", "DENSITY": "density (kg/m³)", "legacy": "mass per shard (kg)"}},
+            "destruction": {"preset_id": "native_destruction", "operations": ["build", "bake", "inspect"],
+                            "modes": ["precut", "impact"], "materials": ["concrete", "stone", "wood", "glass"],
+                            "defaults": {**fracture_recipe.DEFAULT, "keys": [], "zones": []},
+                            "density_kg_m3": fracture_recipe.DENSITY.copy(),
+                            "zone_example": {"axis": "X", "min": -3, "max": -1.9, "factor": 2},
+                            "native_setup": {"recipe": {"mode": "precut", "debris": True, "dust": True}}},
+            "new_shot_templates": {
+                "existing_project": "keep current solver; explicit conversion on a copy only",
+                "unqualified": "choose explicitly; no automatic fallback",
+                "dense_convex_2000": {"preset_id": "native_physika", "native_setup": {"world": "SCENE"}},
+                "domino_10000_static_mesh_floor": {"preset_id": "native_physika", "native_setup": {"world": "SCENE"}},
+                "animated_shelf_96": {"preset_id": "native_bullet_cache", "native_setup": {"world": "SCENE"}},
+            },
+            "world_cache": {"presets": WORLD_CACHE_PRESETS.copy(), "operations": ["bake", "inspect"],
+                            "native_setup": {"world": "SCENE"}, "scope": "entire existing rigid body world",
+                            "physika_version": "0.2.1", "automatic_fallback": False,
+                            "physika_bake_profiles": ["standard", "large", "production"],
+                            "host": "Windows x64 Blender 5.3", "unit_scale": 1.0},
         },
         "native_fluid": {
             "bridge_mode": "MANTAFLOW_BRIDGE",

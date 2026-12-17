@@ -1,6 +1,6 @@
 # Blender 5.3 原生布料与刚体
 
-在源工程的工作副本上运行 `blenderctl.ps1 physics run --request <请求.json>`。参数放在 UTF-8 JSON，给出已保存源工程、新工作副本的绝对路径，以及 `preset_id`、`target_object`、`operation` 和 `parameters.frame_start/frame_end`。使用 `build` 配置、`bake` 落盘或 `inspect` 验证现有缓存。
+在 **P·物理** 的布料或刚体区域操作，先另存工作副本。以下字段说明插件内部请求，便于核对参数。随包 `blenderctl.ps1` 支持的整场缓存和撞击破坏见[刚体操作指南](destruction.md)。
 
 ## 原生角色布料
 
@@ -37,9 +37,10 @@
 }
 ```
 
-可在 `native_setup.constraints` 指定场景里的 Empty（`object`）和两端刚体名（`object1`、`object2`），支持 `FIXED`、`HINGE`、`use_breaking` 和 `breaking_threshold`。场景已有分块时，直接在 `bodies` 列出来。新破碎依赖本机已安装的官方 Cell Fracture。后台使用可导入的 Blender 官方扩展 `bl_ext.blender_org.cell_fracture`。用无现有变换动画、无约束、无父级的动态模拟网格接收烘焙结果。设置 `alembic` 时同时为动态对象写同帧段 Alembic。
+可在 `native_setup.constraints` 指定场景里的 Empty（`object`）和两端刚体名（`object1`、`object2`），支持 `FIXED`、`HINGE`、`use_breaking` 和 `breaking_threshold`。场景已有分块时，直接在 `bodies` 列出来。插件内含 Cell Fracture，工作台在需要时注册。用无现有变换动画、无约束、无父级的动态模拟网格接收烘焙结果。设置 `alembic` 时同时为动态对象写同帧段 Alembic。
 
-## 恢复与下游核对
+新分块可选 `mass_mode=TOTAL_MASS` 和 `total_mass`（kg），或 `mass_mode=DENSITY` 和 `density`（kg/m³）。这两种模式都要求碎片封闭、绕向一致，不能同时传旧的每片 `mass`。选择 `native_setup.keyframe_write=BULK` 可批量写入线性插值的逐帧关键帧，子帧运动需单独检查。
 
-`sweep` 和 `batch` 可为上述预设生成多个新候选。用 `data.resume_plan` 指向作业清单，再跑 `physics status`、`cancel` 或 `resume`。公开入口另起进程核验 `data.independent_cold_reopen` 的乱序取帧、缓存或 Alembic 指纹。用代表帧实际观察角色与碎片接触边界。
+## 交接
 
+保留独立源工程和同次烘焙的缓存。重开输出，跳转到接触前后、峰值形变和末帧，复查驱动动画、布料固定区、接触、穿插以及导出时间范围。

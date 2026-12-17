@@ -218,8 +218,12 @@ def execute_request(raw_request: dict[str, Any]) -> dict[str, Any]:
 
 
 def register():
+    from . import fracture_panel
     pnw_ui.register_ui()
+    fracture_panel.register()
 
 
 def unregister():
+    from . import fracture_panel
+    fracture_panel.unregister()
     pnw_ui.unregister_ui()

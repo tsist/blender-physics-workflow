@@ -41,7 +41,9 @@ def release_files(publication: dict) -> list[str]:
 
 def runtime_entries(root: Path = ROOT) -> list[dict[str, str]]:
     paths = set((root / CLI_DIR).glob("*.py"))
-    paths.update((root / ADDON_DIR).glob("*.py"))
+    paths.update(p for p in (root / ADDON_DIR).rglob("*")
+                 if p.is_file() and p.suffix in {".py", ".ps1", ".exe", ".bin", ".toml", ".json"}
+                 and "__pycache__" not in p.parts)
     paths.add(root / ADDON_DIR / "blender_manifest.toml")
     return [
         {"file": p.relative_to(root).as_posix(), "expected_sha256": sha(p.read_bytes())}
@@ -89,9 +91,23 @@ def verify(root: Path = ROOT) -> dict:
     if any(skill["version"] != publication["skill"] for skill in skill_manifest["skills"]):
         raise ValueError("Individual skill version mismatch")
 
+    # Allow the two binaries from the reviewed Windows distribution only.
+    lock = safe_file(root, ADDON_DIR + "physika-lock.json")
+    if sha(lock.read_bytes()) != "171e2564aab48ec7f649a822b289c985d131356e86420d06b9d4e4f15926b968":
+        raise ValueError("Unexpected Physika release lock")
+    prefix = ADDON_DIR + "_physika/"
+    vendor = json.loads(lock.read_bytes())["files"]
+    if {n for n in names if n.startswith(prefix)} != {prefix + n for n in vendor}:
+        raise ValueError("Incomplete or unexpected Physika release files")
     for name in names:
         path = safe_file(root, name)
-        if path.suffix.lower() in {".pyc", ".blend", ".blend1", ".exe", ".dll"} or path.name in {"AGENTS.md", ".env", "secrets.json"}:
+        if name.startswith(prefix):
+            if sha(path.read_bytes()) != vendor[name[len(prefix):]]:
+                raise ValueError("Changed upstream file: " + name)
+            if name in {prefix + "bin/windows-x64/physika_engine.exe",
+                        prefix + "bin/windows-x64/physika_vsim_native.bin"}:
+                continue
+        if path.suffix.lower() in {".pyc", ".blend", ".blend1", ".exe", ".dll", ".bin"} or path.name in {"AGENTS.md", ".env", "secrets.json"}:
             raise ValueError("Forbidden release file: " + name)
         if path.suffix.lower() == ".png":
             if path.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":

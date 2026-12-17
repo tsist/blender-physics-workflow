@@ -35,20 +35,20 @@
 
 ## 4. 作业运行、扫参、批处理与断点续跑
 
-公共入口子命令一览（均可加 `--help` 查全量参数）：
+从源码根目录执行几何节点 CLI（均可加 `--help` 查全量参数）：
 
 ```powershell
-$ctl = './blenderctl.ps1'
+$cli = './tools/physics_workflow_cli_v1/cli.py'
 
 # 单次运行 / 扫参 / 批处理
-& $ctl physics run   --request $reqJson --jobs-dir $jobs --timeout-seconds 300
-& $ctl physics sweep --request $sweepJson --jobs-dir $jobs --timeout-seconds 300
-& $ctl physics batch --request $batchJson --jobs-dir $jobs --timeout-seconds 300
+python -B $cli run   --request $reqJson --jobs-dir $jobs --timeout-seconds 300
+python -B $cli sweep --request $sweepJson --jobs-dir $jobs --timeout-seconds 300
+python -B $cli batch --request $batchJson --jobs-dir $jobs --timeout-seconds 300
 
 # 查状态 / 协作取消 / 按清单续跑
-& $ctl physics status --manifest $manifest
-& $ctl physics cancel --manifest $manifest
-& $ctl physics resume --manifest $manifest --timeout-seconds 300
+python -B $cli status --manifest $manifest
+python -B $cli cancel --manifest $manifest
+python -B $cli resume --manifest $manifest --timeout-seconds 300
 ```
 
 使用要点：

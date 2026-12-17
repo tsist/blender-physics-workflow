@@ -1,13 +1,13 @@
 {
   "repository": "blender-physics-workflow",
-  "release": "0.9.0-dev.2",
-  "addon": "1.0.0-rc.1",
-  "cli": "0.9.0-dev.2",
-  "skill": "0.9.0-dev.2",
-  "release_status": "development_prerelease",
-  "blender_baseline": "Native Fluid: Windows Blender 5.3.0 (02f0899d78e3); prior Geometry Nodes qualification: Windows Blender 5.3.0 and 5.2.1 LTS",
-  "runtime_identity": "fa6eade498059f8cc9c558bdac7509bf353dc7b38b60a4edcd005ba6a1518e60",
-  "runtime_files": 42,
+  "release": "1.0.0-rc.3",
+  "addon": "1.0.0-rc.3",
+  "cli": "1.0.0-rc.3",
+  "skill": "1.0.0-rc.3",
+  "release_status": "release_candidate",
+  "blender_baseline": "Windows x64 Blender 5.3.0 (02f0899d78e3), PowerShell 7",
+  "runtime_identity": "01079ae31041fe21e078fa681d1172637d6601695a1322a903f06c846bbd2b5f",
+  "runtime_files": 90,
   "license": "GPL-3.0-or-later",
   "files": [
     {
@@ -32,13 +32,13 @@
     },
     {
       "file": "README.md",
-      "sha256": "073b356d7784333009701a76f091be32f7828d44c0ff6200ed721df834ffc9fb",
-      "bytes": 5445
+      "sha256": "1e9a269f52c645cfd590febc5bbe3d1c4f1754c75c2befabab1348db4007f63e",
+      "bytes": 6441
     },
     {
       "file": "README.zh-CN.md",
-      "sha256": "12cc658bc682cac3146798faea4d9c708d72b1b9a32bfa203e5d881a0d101f92",
-      "bytes": 4698
+      "sha256": "c8e39675694ef6516fd7dfd6480b6606ff7e706e5dc8da96302f2ad6968ab408",
+      "bytes": 5845
     },
     {
       "file": "docs/ACTIVATION.md",
@@ -47,13 +47,13 @@
     },
     {
       "file": "docs/CHANGELOG.md",
-      "sha256": "dc29d856f06241d90da683e44cd654d3dbc80208de8040285c31a48907c6d736",
-      "bytes": 3967
+      "sha256": "8b86a12723c609fcd904d12577245146f79c92799e905b7a3e9f5196bde504ac",
+      "bytes": 4678
     },
     {
       "file": "docs/CONTRACT.md",
-      "sha256": "8728c653c2cefc1b4d656aa2cc1f70891028e8c9ce215858d7af6c612bf77d6f",
-      "bytes": 5780
+      "sha256": "de5349e2af6a32def16aa4a2afdc75f72ea709520afa20dffe867c3300ca7a49",
+      "bytes": 6673
     },
     {
       "file": "docs/DIAGNOSTICS-VALIDATION.md",
@@ -77,8 +77,8 @@
     },
     {
       "file": "docs/VALIDATION.md",
-      "sha256": "cfcbb149a0e9325f565342e5a0e1f1db813f3e609c1ddf75286ee4f33f9b6dcd",
-      "bytes": 9427
+      "sha256": "d9382a55b761a87973f41160f56b0856e27a37891d2915fa337e1f86cdbdac01",
+      "bytes": 13107
     },
     {
       "file": "examples/cloth_banner_wind.json",
@@ -102,53 +102,58 @@
     },
     {
       "file": "scripts/verify_release.py",
-      "sha256": "01f98b9935de0c8bcd86e989a610efe0681f4cf9fb50a0407282921301e41bdd",
-      "bytes": 5554
+      "sha256": "4b496dc270d19ac079267802dab6744d10c0a0764ab5e979692172730b19c49a",
+      "bytes": 6606
     },
     {
       "file": "skills/README.md",
-      "sha256": "1d3912ab7168289ae903c809b0d25b9c20a676b631d77d66b30ee0e697accb13",
-      "bytes": 896
+      "sha256": "3433e5a8aa1347e563be0f65d07b85878c2e86a026932fc47b5ef0d8700b1253",
+      "bytes": 1408
     },
     {
       "file": "skills/blender-physics-workflow/SKILL.md",
-      "sha256": "74b88299c89c74269def6eb24b3c1cddea0d7c0445d55dcf1f777ab91a3d2a61",
-      "bytes": 9537
+      "sha256": "6270bfa41e11fa9054029befbbe0b7251c5595560a876528fbe249cbdbcc11b8",
+      "bytes": 9193
     },
     {
       "file": "skills/blender-physics-workflow/agents/openai.yaml",
-      "sha256": "df91e2d88594ba309cb6fc498c5cd979da9b536f4e516443d0ff743ab2f585ee",
-      "bytes": 343
+      "sha256": "002da018b74c690fd5385a76783c904adb5f3d7cf2bf8c223c5652340e436ed0",
+      "bytes": 306
     },
     {
       "file": "skills/blender-physics-workflow/references/cache-export-and-recovery.md",
-      "sha256": "c6be56ccf939bccc52a3d534368b869b2dc94ac74496ef82c21425b71285bb3d",
-      "bytes": 6590
+      "sha256": "f6e229c49a24665928742df8bc8a2abb66cb98e43ea169d70dc30f7957d966a1",
+      "bytes": 6625
+    },
+    {
+      "file": "skills/blender-physics-workflow/references/destruction.md",
+      "sha256": "ce51f9774c2ab1a6f54a2060e7e0609ae74ad589be22ffdf82c6bb3947a64823",
+      "bytes": 8777
     },
     {
       "file": "skills/blender-physics-workflow/references/native-fluid.md",
-      "sha256": "80167fa4f0a790aba32560f8824999192db1bc706a65e48cdda0b3e0cb5a5bef",
-      "bytes": 11381
+      "sha256": "b6347c40c548b2d193ec420ca1d4cf6438f9625c1e2b335489d852f1813f961f",
+      "bytes": 5790
     },
     {
       "file": "skills/blender-physics-workflow/references/native-point-cache.md",
-      "sha256": "0cc20eb47b50d8b73edcc5f81e8073cdb4153c79cf7bc5e366d3b8aaa86c37d2",
-      "bytes": 2520
+      "sha256": "65509ccbc94e1834ae054987c19df43575c641ba515f1dd0da6582ea3963664f",
+      "bytes": 2525
     },
     {
       "file": "skills/blender-physics-workflow/references/solvers-and-setup.md",
-      "sha256": "27bf28b335b544c9854e12019efaa0fba4b08a98d9babf1fc548e575cf4cec0f",
-      "bytes": 7367
+      "sha256": "d43c6e37b5abd61bc10a27504ebb0bc9bc5f904d321a49f01fe9ee2239503a12",
+      "bytes": 6241
     },
     {
       "file": "skills/blender-physics-workflow/references/sources.md",
-      "sha256": "503b342a02400b8bff9ce9ffb7c7af2a633092cd01489f9297ff9f91e0881b52",
-      "bytes": 2647
+      "sha256": "ea84473c9eedc124eb8210e597c6bc62c92a36aaf7f0889ee548924e7b66e3ac",
+      "bytes": 2068
     },
     {
       "file": "skills/manifest.json",
-      "sha256": "884ed7c489f20620f35d1025505c5306883f46d42eefd8392292047cc0de8cf9",
-      "bytes": 362
+      "sha256": "bfe927bf8ea31b6f90f2b58c42d830e41082109181c1b6706e2e7c68269ede8b",
+      "bytes": 390
     },
     {
       "file": "tests/alembic_case_export.py",
@@ -396,6 +401,11 @@
       "bytes": 5413
     },
     {
+      "file": "tests/test_physics_fracture_recipe_contract.py",
+      "sha256": "14dff6c16593585d9a0d4b420164d43e0a7543c67077e27dedbc2e0dadd28a45",
+      "bytes": 2882
+    },
+    {
       "file": "tests/test_physics_workflow_contract.py",
       "sha256": "97e89e94fa55cd31ff8c601c5bbae08fcb75d3ee29b7d490aefd4830c4e95f9c",
       "bytes": 4589
@@ -407,23 +417,198 @@
     },
     {
       "file": "tests/test_physics_workflow_resume.py",
-      "sha256": "15ba6940904813e63320ed311773f880cf9a4a9ef609a38098fc8b120a9f84bd",
+      "sha256": "3abcec525355cdbbb107f5c88668d0686e4d9898e790aba2264af88503e784ae",
       "bytes": 26005
     },
     {
       "file": "tests/test_physics_workflow_resume_atomic_replace.py",
-      "sha256": "b04ed238e42cb2fcf179a0263a5dc50de051e169c6ebc29fe361500dfdc5f3f8",
+      "sha256": "71ee808231b483a00a98c9daf6592a5aced8fce03299a8aa6539bca5080245ad",
       "bytes": 4731
     },
     {
       "file": "tests/test_physics_workflow_resume_locks.py",
-      "sha256": "5a14dc3fcdd8a3fe188e8f4aaa77cf5a2217a9d31f830ed3b9d8451381321a69",
+      "sha256": "cf62e453e2806ddd9f89db63684280e30489c75d29923c0e4da4a7fc8e15a364",
       "bytes": 11972
     },
     {
+      "file": "tools/physics_nodes_workflow_addon/PHYSIKA.md",
+      "sha256": "ff9be0a083d51f60276dc2787dffc822a05ab639a40d7ee1501a6cde2e82fd85",
+      "bytes": 3411
+    },
+    {
       "file": "tools/physics_nodes_workflow_addon/__init__.py",
-      "sha256": "edee0cb0a8185fa7d3247eeb3b8107d195a32828f6f9c76072b953a154f102e4",
-      "bytes": 8491
+      "sha256": "5d32bd965a596daafe95a197647c2edc8bdc5039d2bbda622389f1144feaf7a3",
+      "bytes": 8619
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/README.md",
+      "sha256": "c4e8c9721a0ec81e9629abca069cbbd4dcdaf6f81a344a198d013940b44b5656",
+      "bytes": 4200
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/cli.py",
+      "sha256": "2f894fbe736f1621cd54fae92f90d4033ed02588da5e8373f42e55ba6b0d8508",
+      "bytes": 1987
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/filesystem.py",
+      "sha256": "ce82c75a4fb224c13a6a5d96fa7b049947426cdae747797dbdf936de65a72a51",
+      "bytes": 7827
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/physics_native.py",
+      "sha256": "8349f5c2cc7a1b57789bda9a4001c31dc504f3049cde76fe5317430a5400f5c5",
+      "bytes": 19572
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/physics_native_resource.py",
+      "sha256": "de1f27593f3f8f703f8dc5275c87d3d5be1c15b21b15c2cbd8ebdd18f9b09934",
+      "bytes": 10263
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/physics_native_worker.py",
+      "sha256": "f2b6eae41b15442052f4088cc351c6e76eee3b5ae721590bd5041698c3718c20",
+      "bytes": 6941
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/physics_render_receipt.py",
+      "sha256": "cce7d4969a4352ef27a0d47fe2d084ee44da7a36fd2802c1fa007d10400e3326",
+      "bytes": 7313
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/processes.py",
+      "sha256": "46a72f7869526752d98ec65f0bb073a62594d6458fa7e085d489fa2e7819b08d",
+      "bytes": 5488
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_native_cli/protocol.py",
+      "sha256": "297c978a1dcd6cd5a6c702c0fce4b53033af91b6293c696c746f07eb3bf0fd78",
+      "bytes": 3494
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/__init__.py",
+      "sha256": "20fad380f3a4eec73273434c1440222bfe66a3aa8e16baece4a185cda25dc4e8",
+      "bytes": 25398
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/LICENSE-MIT",
+      "sha256": "ebad52a0f2078a6cd6d71509e157314387b7ba19cb22ef9be81116b4f103cc73",
+      "bytes": 1077
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/Manifold-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/NOTICE",
+      "sha256": "1be3e79d19b144687e00baf20703aaf403fa88bb2ffd2e791c94f54e7be2ee56",
+      "bytes": 5869
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/windows-x64/physika_engine.exe",
+      "sha256": "202d29f5364922928043a6d3ecca4f00d6d64ac763211d4bd21a2b924e6afa41",
+      "bytes": 3103744
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/bin/windows-x64/physika_vsim_native.bin",
+      "sha256": "2d474f043bbc283c8a3ba461e8b10814be61e16f74e3925ea1e75d774fe20bba",
+      "bytes": 621568
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/blender_manifest.toml",
+      "sha256": "81df4fb01eed4fb07f95ef85cd9e5ff63f385dde86da5e418bda95b6d81e4d84",
+      "bytes": 462
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/cache.py",
+      "sha256": "e4052a41aeec038cc643db8c81095b91dffe31e3e85d2dd17f589871b7d1136f",
+      "bytes": 9158
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/cut.py",
+      "sha256": "a158b5272020be02c44afaa4b4be9dfb31dc55dadb53e4678b94837815585ddc",
+      "bytes": 3413
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/debris.py",
+      "sha256": "0aab07bbac57aea2b7fba9f08dc15c40fe684eda08b648763a2d7141c8bea1d7",
+      "bytes": 13343
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/dust.py",
+      "sha256": "ced689b9bda747951a50d7de48a56ff5597e7271ca0881db5a2f2a9d5e89ddee",
+      "bytes": 6857
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/export.py",
+      "sha256": "58429c3cec55d983943b599ac2d00b829c9f136d74042d44f942e517190b1f19",
+      "bytes": 47324
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/fields.py",
+      "sha256": "88198876731cd00cc86104268989e110f14d63c823d414945cc4b8b82985a041",
+      "bytes": 14584
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/fracture.py",
+      "sha256": "27a8ebaec6a9a7a35aa432e3dcce2c07b97a9b1ee971cdb0902c06857edd191f",
+      "bytes": 14187
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/identity.py",
+      "sha256": "9baa486812f9d8852753a9f5fc2d10fcc77fa2665f2ac25ea9f0fb580263c565",
+      "bytes": 3411
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/impact.py",
+      "sha256": "2fcd1042a81de3e3cf5f822bb32722b45751c8f0aea1fed6002790b448a8d943",
+      "bytes": 7568
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/intent_v2.py",
+      "sha256": "c23f448e378898e5dc54602543c89571e01845b1e866b7526be0e10ee589fd23",
+      "bytes": 15952
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/physika_vsim.py",
+      "sha256": "6e970fd81aae610ea9c8eeb25374f5eda06c1050a81ce564710d6bb706ebcdb5",
+      "bytes": 11900
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/preview.py",
+      "sha256": "f278a0694b39b5756ae5718e6558eb2bfb368923d874fe1950dead0170500885",
+      "bytes": 5757
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/records.py",
+      "sha256": "c3e23988bb06ab6950475407e9258f5acc183d71ae76a0213e0cbae4965cd07d",
+      "bytes": 6257
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/relief.py",
+      "sha256": "b0662ded757073880a623407ff324d5ba09e80f632425ec7c9d175c74014f13f",
+      "bytes": 13058
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/schema.py",
+      "sha256": "75ec6d2e1161b1e34385da3943ff1efafb54c5b436e2c6891eb27e9b069b738b",
+      "bytes": 13391
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/_physika/take.py",
+      "sha256": "f2a2e75581ebb4c4114c119609ad7efeab45806807ed1927b07140faf5a25790",
+      "bytes": 1790
     },
     {
       "file": "tools/physics_nodes_workflow_addon/_ui_kit/__init__.py",
@@ -537,8 +722,13 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/blender_manifest.toml",
-      "sha256": "4a6656761e142c106f4a56e9b0d9621f0cf366bf4681c04d6a2f864f6d1b73be",
-      "bytes": 350
+      "sha256": "3d11720af0ec5443fdfeaa5e1579fdca94bf66bdd27431d8ef93815dcc366fd9",
+      "bytes": 462
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/blenderctl.ps1",
+      "sha256": "1ed45f1e0e9056d8d88970febb35a9e70d48f199444e6a1c6b74642297265914",
+      "bytes": 1197
     },
     {
       "file": "tools/physics_nodes_workflow_addon/box_tipping.py",
@@ -547,13 +737,18 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/bridge.py",
-      "sha256": "6138c34dfc43939fa24f062bf75b1cdd7ef2616357cc1ac065011ecdaff72900",
-      "bytes": 18228
+      "sha256": "af6429db0ddc0fca56a20e04b1b0cbfee9c711cfa443958c424dc00171105e0e",
+      "bytes": 18982
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/bullet_bake.py",
+      "sha256": "8c4eea2fcf085273bff64be8b444f0b598223016e346b7613fc832a6593dd68f",
+      "bytes": 5852
     },
     {
       "file": "tools/physics_nodes_workflow_addon/capabilities.py",
-      "sha256": "f5b75e0c73f2ead37807878bc998165aa7fcad9209147e03f84c3a4ffe7ec572",
-      "bytes": 5827
+      "sha256": "59c0195a5bcbd8826dc7aa990816af19745d0b80935adaeb862dd59aacf715b7",
+      "bytes": 5874
     },
     {
       "file": "tools/physics_nodes_workflow_addon/cell_fracture/__init__.py",
@@ -577,8 +772,8 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/contract.py",
-      "sha256": "509abc32fa0ca275cfa6fa7826a6d7e5a3935112f982cafa2913ac2ebfe09db0",
-      "bytes": 35994
+      "sha256": "97732a55197d702d8b50f5a08f562321a31aed8840b8642a6b1bc7d0742c4769",
+      "bytes": 39473
     },
     {
       "file": "tools/physics_nodes_workflow_addon/core.py",
@@ -589,6 +784,11 @@
       "file": "tools/physics_nodes_workflow_addon/deformation.py",
       "sha256": "0a61d8d235ce7b1d884aa346802f1f77b6db2d9873cb51cbf9556f0c453b5c8b",
       "bytes": 2219
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/destruction.py",
+      "sha256": "d67df56f5e911937ec5d679e41eb3a4a6b60b21135e6ae91189c473614cd1625",
+      "bytes": 21086
     },
     {
       "file": "tools/physics_nodes_workflow_addon/diagnostics.py",
@@ -611,6 +811,21 @@
       "bytes": 5350
     },
     {
+      "file": "tools/physics_nodes_workflow_addon/fracture_finish.py",
+      "sha256": "d1fc0e32a302017616f4c964a1e35c3681288262fa59079cc9327f1b5780114e",
+      "bytes": 9888
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/fracture_panel.py",
+      "sha256": "7dcebbff80e0c43c272ec248518bd80568c0c0b73f545eec6d7bd1536fe132d5",
+      "bytes": 24845
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/fracture_recipe.py",
+      "sha256": "4eca796e2ccfb4f53a4415e672f8f5e6dec3e7f074a006f6cdb79ba14a5cd078",
+      "bytes": 3026
+    },
+    {
       "file": "tools/physics_nodes_workflow_addon/geometry_evidence.py",
       "sha256": "dff67326c97599a81d523e2f2805ccc6bfc4cdf022255cfae1c301ffbdf7cc57",
       "bytes": 20119
@@ -626,6 +841,11 @@
       "bytes": 76304
     },
     {
+      "file": "tools/physics_nodes_workflow_addon/impact_dust.py",
+      "sha256": "6bae49213d2750d8806f5d134d7bdd65969a2112d69387b460dec18ac55ad1b7",
+      "bytes": 3788
+    },
+    {
       "file": "tools/physics_nodes_workflow_addon/inspection.py",
       "sha256": "2fea7a331363476c2fea12090ab8e9230b0a9a0d76f9b4026b145cfb7955494b",
       "bytes": 21655
@@ -639,6 +859,11 @@
       "file": "tools/physics_nodes_workflow_addon/native_fluid.py",
       "sha256": "811105711c83ad4d41bd21c55f4b0cd983fe6925196f9eff62154ca174435c90",
       "bytes": 48752
+    },
+    {
+      "file": "tools/physics_nodes_workflow_addon/physika-lock.json",
+      "sha256": "171e2564aab48ec7f649a822b289c985d131356e86420d06b9d4e4f15926b968",
+      "bytes": 2492
     },
     {
       "file": "tools/physics_nodes_workflow_addon/prototypes.py",
@@ -676,6 +901,11 @@
       "bytes": 2996
     },
     {
+      "file": "tools/physics_nodes_workflow_addon/world_cache.py",
+      "sha256": "7378e68c399b55682b26e9f5aad278aa85e823d2bbc4f7c6d45aea984c0ca615",
+      "bytes": 9086
+    },
+    {
       "file": "tools/physics_workflow_cli_v1/__init__.py",
       "sha256": "3eb0bc6a8efb70f5956bfed465804ca8276621f78c59eef42439cc6a72c1b663",
       "bytes": 54
@@ -687,7 +917,7 @@
     },
     {
       "file": "tools/physics_workflow_cli_v1/deployment.py",
-      "sha256": "32a283695a83539116948a898f71b654af61787f3e036c29514da3e279d9dc49",
+      "sha256": "6eca1d9f236a6b5ad5a58158c8da43932b03150c2a9424d5ee4455a6112dacca",
       "bytes": 2991
     },
     {
