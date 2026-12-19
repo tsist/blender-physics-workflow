@@ -244,6 +244,8 @@ def _poll():
 
 def _submit(context, action):
     global _TASK, _LAST
+    if sys.platform != "win32":
+        raise ValueError("独立破碎发布需要 Windows 事务监管器；当前平台可读取已保存的破碎配方与结果。")
     scene = context.scene
     draft = context.window_manager.pnw_fracture_draft
     if _TASK or _locked(scene) or draft.session != _session(scene):
@@ -484,6 +486,8 @@ class PNW_PT_fracture_repair(bpy.types.Panel):
         try:
             if _locked(context.scene):
                 _summary(layout,context,_record(context.scene,STATE))
+            elif sys.platform != "win32":
+                status_banner(layout, context, "此平台可查看已保存的破碎结果。独立破碎发布需要 Windows 事务监管器。", kind="WARN")
             elif not _TASK:
                 _edit(layout,context)
         except (ValueError,KeyError,TypeError,AttributeError) as exc:

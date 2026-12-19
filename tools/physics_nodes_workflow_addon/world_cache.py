@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import platform
 from pathlib import Path
 import re
 import struct
@@ -12,18 +13,21 @@ import time
 
 import bpy
 from bpy_extras.anim_utils import action_get_channelbag_for_slot
-from .contract import PHYSIKA_LOCK_SHA256
+from .contract import PHYSIKA_LOCK_SHA256, PHYSIKA_LINUX_LOCK_SHA256
 
 STATE = "pnw_rigid_world_v1"
 
 
 def load_engine():
-    if sys.platform != "win32" or struct.calcsize("P") != 8 or bpy.app.version[:2] != (5, 3):
-        raise ValueError("The packaged Physika build requires Windows x64 Blender 5.3")
+    linux = sys.platform == "linux"
+    if (sys.platform not in {"win32", "linux"} or platform.machine().lower() not in {"amd64", "x86_64"}
+            or struct.calcsize("P") != 8 or bpy.app.version[:2] != (5, 3)):
+        raise ValueError("Select the matching x64 Physika package and Blender 5.3")
     base = Path(__file__).resolve().parent
-    lock = (base / "physika-lock.json").read_bytes()
-    if hashlib.sha256(lock).hexdigest() != PHYSIKA_LOCK_SHA256:
-        raise ValueError("Physika lock differs from the reviewed Windows release")
+    lock = (base / ("physika-linux-lock.json" if linux else "physika-lock.json")).read_bytes()
+    expected_lock = PHYSIKA_LINUX_LOCK_SHA256 if linux else PHYSIKA_LOCK_SHA256
+    if hashlib.sha256(lock).hexdigest() != expected_lock:
+        raise ValueError("Physika lock differs from the reviewed platform release")
     spec = json.loads(lock)
     vendor = base / "_physika"
     for name, expected in spec["files"].items():
