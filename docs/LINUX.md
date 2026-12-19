@@ -25,4 +25,29 @@ the engine. A wrong-platform package is an error, not a solver fallback.
 The bundled PowerShell standalone transaction launcher and its fracture
 publication UI require the Windows Job Object backend. Do not use them on
 Linux. The installable add-on, native solver and verified project workflows are
-separate from this supervisor.
+separate from this supervisor. Linux shows a read-only result panel rather than
+offering a PowerShell action it cannot execute. Native destruction publication
+needs an enforced process-tree cap before the scene opens, the original storage
+and memory reserves, and protected cache and scene publication.
+
+## Verification
+
+In a new Linux profile, install the inner extension ZIP from the
+`physics-linux-x64` Actions artifact. Run these from the repository root using a
+Blender 5.3.0 executable (replace the filename with the built ZIP if needed):
+
+```sh
+export BLENDER_USER_RESOURCES="$(mktemp -d)"
+export BLENDER_PATH=/absolute/path/to/blender
+proof="$(mktemp -d)"
+"$BLENDER_PATH" -b --command extension install-file dist/physics_nodes_workflow_addon-1.0.0-rc.3-linux-x64.zip --repo user_default --enable
+for phase in bake inspect; do
+  "$BLENDER_PATH" -b -t 2 --offline-mode --disable-autoexec --python-exit-code 1 \
+    -P tests/blender/linux_physika_roundtrip.py -- "$phase" "$proof" || exit 1
+done
+```
+
+The native falling-body case checks six frames and an independently reopened
+embedded cache. Separately, the public Geometry Nodes CLI's `rigid_drop_pack`
+was built on a clean mesh, baked with `bake: true` for six frames, and passed
+`verify_cold_reopen: true`. Use separate meshes for the two solvers.

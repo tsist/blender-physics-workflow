@@ -6,7 +6,7 @@
   "skill": "1.0.0-rc.3",
   "release_status": "release_candidate",
   "blender_baseline": "Windows x64 Blender 5.3.0 (02f0899d78e3), PowerShell 7",
-  "runtime_identity": "35ae92f1ee8e99fe6af3f94a819240a70cdbf0a638b2fbe4f5c2c4997afae030",
+  "runtime_identity": "5244c6d5e4dbed35a0816fc7514c4719d2ce07ed6ec39c3336e0783d1d0b0eb7",
   "runtime_files": 91,
   "license": "GPL-3.0-or-later",
   "files": [
@@ -67,8 +67,8 @@
     },
     {
       "file": "docs/LINUX.md",
-      "sha256": "f465edbd5f53e68eefc7e49260787b19201b8eb09247bcfec1a31ff724c40c1a",
-      "bytes": 1398
+      "sha256": "903e1c7573e5d825d2c0da9dbc4c9306a94d8fb2c8f85cb270bb8bc831958ee8",
+      "bytes": 2675
     },
     {
       "file": "docs/PROTOTYPES.md",
@@ -832,8 +832,8 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/fracture_panel.py",
-      "sha256": "7dcebbff80e0c43c272ec248518bd80568c0c0b73f545eec6d7bd1536fe132d5",
-      "bytes": 24845
+      "sha256": "d7308447f9d43fc1515097b7f4f0eb74719132d0a8e72881f74ca63707fc9c0d",
+      "bytes": 25216
     },
     {
       "file": "tools/physics_nodes_workflow_addon/fracture_recipe.py",
