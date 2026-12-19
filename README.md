@@ -57,3 +57,5 @@ python -B scripts/build_release.py --output ./dist
 ```
 
 These commands run from the source root. The release includes three licensed archives and `SHA256SUMS`. Source checks and archive verification do not establish physical accuracy. [Validation](docs/VALIDATION.md) separates Blender results from engine-only tests and earlier [Geometry Nodes](docs/STAGE-VALIDATION.md) and [diagnostics](docs/DIAGNOSTICS-VALIDATION.md) checks. Particle surfaces lack an incompressibility solve, elastic shells represent surfaces, and planar tipping only supports XZ motion and Y rotation on horizontal ground without box-to-box contact.
+
+Linux x86-64: [build and install the native offline extension](docs/LINUX.md).

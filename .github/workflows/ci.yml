@@ -34,3 +34,15 @@ jobs:
           name: release-candidates
           path: dist/*
           if-no-files-found: error
+      - name: Build pinned Linux solver extension
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/physika-linux.zip" https://github.com/voyager-so/physika/releases/download/v0.2.1/physika-0.2.1-linux-x64.zip
+          python -B scripts/build_linux_release.py --physika-zip "$RUNNER_TEMP/physika-linux.zip" --output dist-linux
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: physics-linux-x64
+          path: dist-linux/*.zip
+          if-no-files-found: error

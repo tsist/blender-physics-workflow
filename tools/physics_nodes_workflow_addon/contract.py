@@ -33,6 +33,7 @@ DOMAINS = ("rigid_scatter", "cloth_rope", "fluid_emission")
 NATIVE_FLUID_PRESETS = {"native_liquid": "LIQUID", "native_gas": "GAS"}
 WORLD_CACHE_PRESETS = {"native_physika": "PHYSIKA", "native_bullet_cache": "BULLET_CACHE"}
 PHYSIKA_LOCK_SHA256 = "171e2564aab48ec7f649a822b289c985d131356e86420d06b9d4e4f15926b968"
+PHYSIKA_LINUX_LOCK_SHA256 = "98945c999875800d58ba7cb4d9a6e4d4c8697279dcb787bdf0459388700fd742"
 NATIVE_POINT_CACHE_PRESETS = {"native_cloth": "CLOTH", "native_rigid_body": "RIGID_BODY", "native_destruction": "PHYSIKA_FRACTURE", **WORLD_CACHE_PRESETS}
 NATIVE_FLUID_ACTIONS = (
     "build", "adopt", "update", "parameters", "bake", "inspect",
@@ -760,7 +761,7 @@ def describe_contract() -> dict[str, Any]:
                             "native_setup": {"world": "SCENE"}, "scope": "entire existing rigid body world",
                             "physika_version": "0.2.1", "automatic_fallback": False,
                             "physika_bake_profiles": ["standard", "large", "production"],
-                            "host": "Windows x64 Blender 5.3", "unit_scale": 1.0},
+                            "host": "Blender 5.3 x64, platform-matched Physika bundle", "unit_scale": 1.0},
         },
         "native_fluid": {
             "bridge_mode": "MANTAFLOW_BRIDGE",

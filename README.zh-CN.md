@@ -57,3 +57,5 @@ python -B scripts/build_release.py --output ./dist
 ```
 
 以上命令在源码根目录执行。发布包提供三份带许可证的 ZIP 和 `SHA256SUMS`。源码和归档检查只验证相应文件。[验证记录](docs/VALIDATION.md)区分了 Blender 实测、单独引擎测试以及早期的[几何节点评估](docs/STAGE-VALIDATION.md)和[诊断验证](docs/DIAGNOSTICS-VALIDATION.md)。粒子表面不求解不可压缩流体，弹性壳仅表示表面，平面倾倒只覆盖水平地面上的 XZ 平移和 Y 旋转，不含箱体间碰撞。
+
+Linux x86-64：[构建和安装离线原生扩展](docs/LINUX.md)。

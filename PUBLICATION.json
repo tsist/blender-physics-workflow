@@ -6,8 +6,8 @@
   "skill": "1.0.0-rc.3",
   "release_status": "release_candidate",
   "blender_baseline": "Windows x64 Blender 5.3.0 (02f0899d78e3), PowerShell 7",
-  "runtime_identity": "01079ae31041fe21e078fa681d1172637d6601695a1322a903f06c846bbd2b5f",
-  "runtime_files": 90,
+  "runtime_identity": "35ae92f1ee8e99fe6af3f94a819240a70cdbf0a638b2fbe4f5c2c4997afae030",
+  "runtime_files": 91,
   "license": "GPL-3.0-or-later",
   "files": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "file": ".github/workflows/ci.yml",
-      "sha256": "3b2c8207c4171e071bfb78d1b3ee2f4eca226e0d274676a90c82c9b13cf393b7",
-      "bytes": 1131
+      "sha256": "f1e16a01ffd19c1f8c9df736236a83553719a43e31295672f2df40e8fa99f292",
+      "bytes": 1803
     },
     {
       "file": ".gitignore",
@@ -32,13 +32,13 @@
     },
     {
       "file": "README.md",
-      "sha256": "1e9a269f52c645cfd590febc5bbe3d1c4f1754c75c2befabab1348db4007f63e",
-      "bytes": 6441
+      "sha256": "a820a61ce8bf255971df9b633c013fe0dc4ecc3478349554c91e05a45ed62026",
+      "bytes": 6521
     },
     {
       "file": "README.zh-CN.md",
-      "sha256": "c8e39675694ef6516fd7dfd6480b6606ff7e706e5dc8da96302f2ad6968ab408",
-      "bytes": 5845
+      "sha256": "d55983068f7bacac89bb1d8343fcc71df4f5753af81493d34df9279158acfd32",
+      "bytes": 5915
     },
     {
       "file": "docs/ACTIVATION.md",
@@ -64,6 +64,11 @@
       "file": "docs/EXPORT-DELIVERY.md",
       "sha256": "47b68b126413f0939e711ff03d769f96c12c5575b7addeb7119747cf1c9987bb",
       "bytes": 2384
+    },
+    {
+      "file": "docs/LINUX.md",
+      "sha256": "f465edbd5f53e68eefc7e49260787b19201b8eb09247bcfec1a31ff724c40c1a",
+      "bytes": 1398
     },
     {
       "file": "docs/PROTOTYPES.md",
@@ -94,6 +99,11 @@
       "file": "examples/rigid_drop_pack.json",
       "sha256": "2216ad60ddc6e7d9fc7178c8ae498d51f68cac8da0b5a6d64b8bd8625beca696",
       "bytes": 568
+    },
+    {
+      "file": "scripts/build_linux_release.py",
+      "sha256": "f1fd25a2d5155f65a433d91dc95a9775e1c7e96e2802556b44edde24f875bda4",
+      "bytes": 3011
     },
     {
       "file": "scripts/build_release.py",
@@ -169,6 +179,11 @@
       "file": "tests/alembic_volume_negative.py",
       "sha256": "7283a2c75b056f22e75fbbc260522046f1539ffa23e023a3a34bfce92fa9b425",
       "bytes": 2672
+    },
+    {
+      "file": "tests/blender/linux_physika_roundtrip.py",
+      "sha256": "9407a27164e1ce7d37704aaf4445557f2fe909c883a7c8591af437c75189f434",
+      "bytes": 1947
     },
     {
       "file": "tests/blender/test_contact_velocity_capture.py",
@@ -772,8 +787,8 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/contract.py",
-      "sha256": "97732a55197d702d8b50f5a08f562321a31aed8840b8642a6b1bc7d0742c4769",
-      "bytes": 39473
+      "sha256": "aa889f7a4bfd4f67d97e0778829f19b962ec168240dd235bd3cd7aa6108fb0ee",
+      "bytes": 39593
     },
     {
       "file": "tools/physics_nodes_workflow_addon/core.py",
@@ -861,6 +876,11 @@
       "bytes": 48752
     },
     {
+      "file": "tools/physics_nodes_workflow_addon/physika-linux-lock.json",
+      "sha256": "98945c999875800d58ba7cb4d9a6e4d4c8697279dcb787bdf0459388700fd742",
+      "bytes": 2450
+    },
+    {
       "file": "tools/physics_nodes_workflow_addon/physika-lock.json",
       "sha256": "171e2564aab48ec7f649a822b289c985d131356e86420d06b9d4e4f15926b968",
       "bytes": 2492
@@ -902,8 +922,8 @@
     },
     {
       "file": "tools/physics_nodes_workflow_addon/world_cache.py",
-      "sha256": "7378e68c399b55682b26e9f5aad278aa85e823d2bbc4f7c6d45aea984c0ca615",
-      "bytes": 9086
+      "sha256": "bced242eeea6ba1e5a6eb4254aba108c1b9974ac861da0ff7f4649cac766f8c1",
+      "bytes": 9364
     },
     {
       "file": "tools/physics_workflow_cli_v1/__init__.py",

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "__init__.py": "20fad380f3a4eec73273434c1440222bfe66a3aa8e16baece4a185cda25dc4e8",
+    "bin/LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "bin/LICENSE-MIT": "ebad52a0f2078a6cd6d71509e157314387b7ba19cb22ef9be81116b4f103cc73",
+    "bin/Manifold-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bin/NOTICE": "1be3e79d19b144687e00baf20703aaf403fa88bb2ffd2e791c94f54e7be2ee56",
+    "bin/linux-x64/physika_engine": "d84e14bc1da4a8b5327a9fa99163eb8b5a88070dba7afc88a6732fdba8edc46e",
+    "bin/linux-x64/physika_vsim_native.bin": "cfce87954192561f97c63fe8017b27fba66fb62d4383448963075ab9c69911f5",
+    "blender_manifest.toml": "f019894cbfd3e2ffd736a16c6a1e75e8c16a3a7b1cf20766d4de2bd32c1483a6",
+    "cache.py": "e4052a41aeec038cc643db8c81095b91dffe31e3e85d2dd17f589871b7d1136f",
+    "cut.py": "a158b5272020be02c44afaa4b4be9dfb31dc55dadb53e4678b94837815585ddc",
+    "debris.py": "0aab07bbac57aea2b7fba9f08dc15c40fe684eda08b648763a2d7141c8bea1d7",
+    "dust.py": "ced689b9bda747951a50d7de48a56ff5597e7271ca0881db5a2f2a9d5e89ddee",
+    "export.py": "58429c3cec55d983943b599ac2d00b829c9f136d74042d44f942e517190b1f19",
+    "fields.py": "88198876731cd00cc86104268989e110f14d63c823d414945cc4b8b82985a041",
+    "fracture.py": "27a8ebaec6a9a7a35aa432e3dcce2c07b97a9b1ee971cdb0902c06857edd191f",
+    "identity.py": "9baa486812f9d8852753a9f5fc2d10fcc77fa2665f2ac25ea9f0fb580263c565",
+    "impact.py": "2fcd1042a81de3e3cf5f822bb32722b45751c8f0aea1fed6002790b448a8d943",
+    "intent_v2.py": "c23f448e378898e5dc54602543c89571e01845b1e866b7526be0e10ee589fd23",
+    "physika_vsim.py": "6e970fd81aae610ea9c8eeb25374f5eda06c1050a81ce564710d6bb706ebcdb5",
+    "preview.py": "f278a0694b39b5756ae5718e6558eb2bfb368923d874fe1950dead0170500885",
+    "records.py": "c3e23988bb06ab6950475407e9258f5acc183d71ae76a0213e0cbae4965cd07d",
+    "relief.py": "b0662ded757073880a623407ff324d5ba09e80f632425ec7c9d175c74014f13f",
+    "schema.py": "75ec6d2e1161b1e34385da3943ff1efafb54c5b436e2c6891eb27e9b069b738b",
+    "take.py": "f2a2e75581ebb4c4114c119609ad7efeab45806807ed1927b07140faf5a25790"
+  },
+  "sha256": "c2f4bcfe7facbdb48817fb6c97edef5ef86c103b83b3c3da1b5d7cd25bec2425",
+  "source": "https://github.com/voyager-so/physika/releases/download/v0.2.1/physika-0.2.1-linux-x64.zip",
+  "version": "0.2.1"
+}
